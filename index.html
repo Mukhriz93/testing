@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Doraemon Counting Quiz!</title>
+    <style>
+        body {
+            font-family: 'Comic Sans MS', 'Chalkboard SE', sans-serif;
+            background-color: #e3f2fd;
+            color: #333;
+            padding: 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 650px;
+            background: white;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 4px solid #00a2ea;
+        }
+        h1 {
+            color: #007bb6;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            color: #f44336;
+            font-weight: bold;
+            margin-bottom: 25px;
+        }
+        .quiz-box {
+            text-align: left;
+            margin-bottom: 25px;
+            padding: 15px;
+            border-bottom: 2px dashed #b3e5fc;
+        }
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        .emoji-display {
+            font-size: 2rem;
+            margin: 10px 0;
+            letter-spacing: 5px;
+            background: #f1f8ff;
+            padding: 10px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .options label {
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+        }
+        .options label:hover {
+            background-color: #f0f8ff;
+        }
+        .input-box {
+            width: 90%;
+            padding: 12px;
+            font-size: 1rem;
+            border: 2px solid #00a2ea;
+            border-radius: 10px;
+            outline: none;
+        }
+        .submit-btn {
+            background: #f44336;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 20px;
+        }
+        .submit-btn:hover {
+            background: #d32f2f;
+        }
+        #result {
+            margin-top: 20px;
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        .correct { color: #4caf50; }
+        .wrong { color: #f44336; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🐱 Doraemon's Counting Practice 🐱</h1>
+    <p class="subtitle">Let's help Doraemon and his friends answer these 10 questions!</p>
+    
+    <form id="quizForm">
+        <div class="quiz-box">
+            <div class="question-text">1. Doraemon is super hungry! He took out some dorayaki from his 4D pocket. Let's count them:</div>
+            <div class="emoji-display">🍡 🍡 🍡 🍡 🍡</div>
+            <div class="options">
+                <label><input type="radio" name="q1" value="A"> A) THREE (3)</label>
+                <label><input type="radio" name="q1" value="CORRECT"> B) FIVE (5)</label>
+                <label><input type="radio" name="q1" value="C"> C) SIX (6)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">2. Nobita is crying because he forgot his pencil. Doraemon lends him some secret gadget pencils:</div>
+            <div class="emoji-display">✏️ ✏️</div>
+            <div class="options">
+                <label><input type="radio" name="q2" value="A"> A) ONE (1)</label>
+                <label><input type="radio" name="q2" value="CORRECT"> B) TWO (2)</label>
+                <label><input type="radio" name="q2" value="C"> C) FOUR (4)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">3. Shizuka loves taking baths! She placed some toy ducks in her bathtub:</div>
+            <div class="emoji-display">🦆 🦆 🦆 🦆 🦆 🦆 🦆</div>
+            <div class="options">
+                <label><input type="radio" name="q3" value="CORRECT"> A) SEVEN (7)</label>
+                <label><input type="radio" name="q3" value="B"> B) EIGHT (8)</label>
+                <label><input type="radio" name="q3" value="C"> C) NINE (9)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">4. Giant wants to sing in the open lot. How many boombox radios is Giant holding?</div>
+            <div class="emoji-display">📻</div>
+            <input type="text" name="q4" class="input-box" placeholder="Type the number or word...">
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">5. Suneo is showing off his expensive new toy car collection:</div>
+            <div class="emoji-display">🚗 🚗 🚗 🚗</div>
+            <div class="options">
+                <label><input type="radio" name="q5" value="A"> A) THREE (3)</label>
+                <label><input type="radio" name="q5" value="CORRECT"> B) FOUR (4)</label>
+                <label><input type="radio" name="q5" value="C"> C) FIVE (5)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">6. Dorami comes to visit from the 22nd century and brings some delicious pineapple muffins:</div>
+            <div class="emoji-display">🧁 🧁 🧁</div>
+            <div class="options">
+                <label><input type="radio" name="q6" value="A"> A) TWO (2)</label>
+                <label><input type="radio" name="q6" value="B"> B) FREE (3)</label>
+                <label><input type="radio" name="q6" value="CORRECT"> C) THREE (3)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">7. How many Bamboo-Copters (Hopter) do you see below?</div>
+            <div class="emoji-display">🛸 🛸 🛸 🛸 🛸 🛸</div>
+            <div class="options">
+                <label><input type="radio" name="q7" value="CORRECT"> A) SIX (6)</label>
+                <label><input type="radio" name="q7" value="B"> B) SEVEN (7)</label>
+                <label><input type="radio" name="q7" value="C"> C) EIGHT (8)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">8. Help Nobita count his comic books before his mom gets angry!</div>
+            <div class="emoji-display">📚 📚 📚 📚 📚 📚 📚 📚</div>
+            <div class="options">
+                <label><input type="radio" name="q8" value="A"> A) SEVEN (7)</label>
+                <label><input type="radio" name="q8" value="CORRECT"> B) EIGHT (8)</label>
+                <label><input type="radio" name="q8" value="C"> C) TEN (10)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">9. Oh no! How many mice are making Doraemon jump up in absolute terror?</div>
+            <div class="emoji-display">🐭 🐭 🐭 🐭 🐭 🐭 🐭 🐭 🐭 🐭</div>
+            <div class="options">
+                <label><input type="radio" name="q9" value="A"> A) NINE (9)</label>
+                <label><input type="radio" name="q9" value="CORRECT"> B) TEN (10)</label>
+                <label><input type="radio" name="q9" value="C"> C) EIGHT (8)</label>
+            </div>
+        </div>
+
+        <div class="quiz-box">
+            <div class="question-text">10. Doraemon places down some Anywhere Doors for an adventure. Count the total doors:</div>
+            <div class="emoji-display">🚪 🚪 🚪 🚪 🚪 🚪 🚪 🚪 🚪</div>
+            <input type="text" name="q10" class="input-box" placeholder="Type the number or word...">
+        </div>
+
+        <button type="button" class="submit-btn" onclick="checkAnswers()">Check Answers! ✨</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+function checkAnswers() {
+    let score = 0;
+    const form = document.getElementById('quizForm');
+    
+    // Check multiple choice questions
+    if(form.q1.value === "CORRECT") score++;
+    if(form.q2.value === "CORRECT") score++;
+    if(form.q3.value === "CORRECT") score++;
+    if(form.q5.value === "CORRECT") score++;
+    if(form.q6.value === "CORRECT") score++;
+    if(form.q7.value === "CORRECT") score++;
+    if(form.q8.value === "CORRECT") score++;
+    if(form.q9.value === "CORRECT") score++;
+    
+    // Check fill-in-the-blank questions
+    const q4Ans = form.q4.value.trim().toLowerCase();
+    if(q4Ans === "1" || q4Ans === "one") score++;
+    
+    const q10Ans = form.q10.value.trim().toLowerCase();
+    if(q10Ans === "9" || q10Ans === "nine") score++;
+    
+    // Display result message
+    const resultDiv = document.getElementById('result');
+    if(score === 10) {
+        resultDiv.innerHTML = `<span class="correct">Amazing! 🎉 You got ${score}/10! Doraemon is super proud of you!</span>`;
+    } else if (score >= 5) {
+        resultDiv.innerHTML = `<span class="correct">Good job! 👍 You got ${score}/10. Keep practicing to get a perfect score!</span>`;
+    } else {
+        resultDiv.innerHTML = `<span class="wrong">You got ${score}/10. Don't give up! Let's practice counting again with Nobita! 💪</span>`;
+    }
+    
+    window.scrollTo({top: document.body.scrollHeight, behavior: 'smooth'});
+}
+</script>
+
+</body>
+</html>
